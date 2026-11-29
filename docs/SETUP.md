@@ -1,24 +1,24 @@
-# One-time setup: Cloudflare Pages + anshulkandari.com
+# One-time setup: Cloudflare + anshulkandari.com
 
 You only do this once. After that, every push to `main` on GitHub publishes the site in about a minute.
 
-## 1. Create the Cloudflare Pages project
+## 1. Create the Cloudflare Workers project
 
-1. Sign in (or sign up free) at https://dash.cloudflare.com.
-2. Go to **Workers & Pages** → **Create** → **Pages** tab → **Connect to Git**.
-3. Authorize GitHub and pick the repo **anshul4194/anshulkandari.com**.
-4. Build settings:
-   - Framework preset: **Astro**
+The repo includes `wrangler.jsonc`, which tells Cloudflare to serve the built `dist/` folder as a static site.
+
+1. Sign in at https://dash.cloudflare.com.
+2. Go to **Workers & Pages** → **Create** → **Import a repository**, and pick **anshul4194/anshulkandari.com**.
+3. Settings:
+   - Project (Worker) name: `anshulkandari-com` (must match `name` in `wrangler.jsonc`)
    - Build command: `npm run build`
-   - Build output directory: `dist`
-   - Environment variable: `NODE_VERSION` = `22`
-5. Click **Save and Deploy**. When it finishes you get a preview address like `anshulkandari-com.pages.dev`. Open it to check the site.
+   - Deploy command: `npx wrangler deploy`
+4. Deploy. You get a preview address like `anshulkandari-com.<your-account>.workers.dev`.
 
 ## 2. Point anshulkandari.com at it
 
 ### If the domain is already on Cloudflare (bought there, or nameservers already moved)
 
-1. Open the Pages project → **Custom domains** → **Set up a custom domain**.
+1. Open the Worker → **Settings** → **Domains & Routes** → **Add** → **Custom domain**.
 2. Enter `anshulkandari.com`, confirm. Cloudflare creates the DNS record itself.
 3. Repeat for `www.anshulkandari.com`.
 

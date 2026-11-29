@@ -5,7 +5,7 @@ Personal site for Anshul Kandari, Product Manager. Built for recruiters, hiring 
 ## Stack
 
 - [Astro](https://astro.build) (static output) + Tailwind CSS 4
-- Hosted on Cloudflare Pages, deployed automatically on every push to `main`
+- Hosted on Cloudflare Workers (static assets, see `wrangler.jsonc`), deployed automatically on every push to `main`
 - Node 22 (see `.nvmrc`)
 
 ## Run locally

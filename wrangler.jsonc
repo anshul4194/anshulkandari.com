@@ -1,0 +1,11 @@
+// Cloudflare Workers static-assets config. `npx wrangler deploy` uploads dist/ as-is.
+// "name" must match the Worker name in the Cloudflare dashboard.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "anshulkandari-com",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
