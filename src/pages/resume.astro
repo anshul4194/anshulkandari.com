@@ -1,0 +1,12 @@
+---
+import Layout from '../layouts/Layout.astro';
+import site from '../data/site.json';
+---
+
+<Layout title="Resume" description={`Resume of ${site.name}, ${site.headline}.`}>
+  <div class="mx-auto max-w-4xl px-4 py-16 sm:px-6">
+    <h1 class="mb-4 text-4xl font-bold">Resume</h1>
+    <p class="mb-8 text-neutral-400">The full resume as a web page is coming in the next update. For now, download the PDF.</p>
+    <a href={site.resumePdf} class="rounded-lg bg-white px-5 py-2.5 font-semibold text-neutral-900 hover:bg-neutral-200">Download resume (PDF)</a>
+  </div>
+</Layout>

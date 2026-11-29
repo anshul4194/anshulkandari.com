@@ -1,0 +1,32 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const studies = await getCollection('case-studies', ({ data }) => !data.draft);
+  return studies.map((study) => ({ params: { slug: study.id }, props: { study } }));
+}
+
+const { study } = Astro.props;
+const { Content } = await render(study);
+const { title, summary, problem, approach, outcome, tags } = study.data;
+---
+
+<Layout title={title} description={summary}>
+  <article class="mx-auto max-w-4xl px-4 py-16 sm:px-6">
+    <a href="/case-studies" class="mb-8 inline-block text-neutral-400 hover:text-white">← All case studies</a>
+    <h1 class="mb-4 text-4xl font-bold">{title}</h1>
+    <p class="mb-6 text-xl text-neutral-400">{summary}</p>
+    <div class="mb-10 flex flex-wrap gap-2">
+      {tags.map((t) => <span class="rounded bg-neutral-800 px-3 py-1 text-sm">{t}</span>)}
+    </div>
+    <dl class="mb-12 grid gap-4 sm:grid-cols-3">
+      <div class="rounded-lg border border-neutral-800 p-4"><dt class="mb-1 text-sm text-neutral-400">Problem</dt><dd>{problem}</dd></div>
+      <div class="rounded-lg border border-neutral-800 p-4"><dt class="mb-1 text-sm text-neutral-400">Approach</dt><dd>{approach}</dd></div>
+      <div class="rounded-lg border border-neutral-800 p-4"><dt class="mb-1 text-sm text-neutral-400">Outcome</dt><dd>{outcome}</dd></div>
+    </dl>
+    <div class="prose prose-invert max-w-none">
+      <Content />
+    </div>
+  </article>
+</Layout>

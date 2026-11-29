@@ -1,0 +1,42 @@
+---
+import Layout from '../layouts/Layout.astro';
+import site from '../data/site.json';
+import { getCollection } from 'astro:content';
+
+const products = (await getCollection('products', ({ data }) => !data.draft))
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 3);
+---
+
+<Layout>
+  <div class="mx-auto max-w-4xl px-4 py-16 sm:px-6">
+    <section class="mb-16">
+      <h1 class="mb-4 text-4xl font-bold tracking-tight sm:text-5xl">{site.name}</h1>
+      <p class="mb-6 text-xl text-neutral-400">{site.headline}</p>
+      <p class="mb-8 max-w-3xl text-lg leading-relaxed text-neutral-300">{site.summary}</p>
+      <div class="flex flex-wrap gap-3">
+        <a href="/products" class="rounded-lg bg-white px-5 py-2.5 font-semibold text-neutral-900 hover:bg-neutral-200">See my products</a>
+        <a href="/resume" class="rounded-lg border border-neutral-700 px-5 py-2.5 font-semibold hover:border-neutral-500">Resume</a>
+        <a href="/contact" class="rounded-lg border border-neutral-700 px-5 py-2.5 font-semibold hover:border-neutral-500">Contact</a>
+      </div>
+    </section>
+
+    <section class="border-t border-neutral-800 pt-12">
+      <h2 class="mb-6 text-2xl font-bold">Products I've built</h2>
+      {products.length === 0 ? (
+        <p class="text-neutral-400">Product write-ups and live demos are coming soon.</p>
+      ) : (
+        <ul class="grid gap-4">
+          {products.map((p) => (
+            <li>
+              <a href={`/products/${p.id}`} class="block rounded-lg border border-neutral-800 p-5 hover:border-neutral-600">
+                <h3 class="font-semibold">{p.data.title}</h3>
+                <p class="text-sm text-neutral-400">{p.data.summary}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  </div>
+</Layout>

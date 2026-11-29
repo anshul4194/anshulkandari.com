@@ -1,0 +1,28 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+const studies = (await getCollection('case-studies', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<Layout title="Case studies" description="Product case studies by Anshul Kandari: problem, approach and outcome.">
+  <div class="mx-auto max-w-4xl px-4 py-16 sm:px-6">
+    <h1 class="mb-4 text-4xl font-bold">Case studies</h1>
+    <p class="mb-10 text-neutral-400">How I approached real product problems, and what happened.</p>
+    {studies.length === 0 ? (
+      <p class="text-neutral-400">Coming soon.</p>
+    ) : (
+      <ul class="grid gap-6">
+        {studies.map((s) => (
+          <li class="rounded-lg border border-neutral-800 p-6 hover:border-neutral-600">
+            <a href={`/case-studies/${s.id}`} class="block">
+              <h2 class="mb-2 text-xl font-semibold">{s.data.title}</h2>
+              <p class="text-neutral-400">{s.data.summary}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</Layout>

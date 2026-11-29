@@ -1,0 +1,75 @@
+---
+import '../styles/global.css';
+import site from '../data/site.json';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = site.summary } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.headline}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const nav = [
+  { href: '/products', label: 'Products' },
+  { href: '/case-studies', label: 'Case studies' },
+  { href: '/resume', label: 'Resume' },
+  { href: '/contact', label: 'Contact' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <slot name="head" />
+  </head>
+  <body class="bg-neutral-950 text-neutral-100 font-sans">
+    <div class="flex min-h-screen flex-col">
+      <header class="sticky top-0 z-50 border-b border-neutral-800 bg-neutral-950/80 backdrop-blur-sm">
+        <nav class="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
+          <a href="/" class="font-semibold">{site.name}</a>
+          <ul class="flex flex-wrap gap-4 text-sm sm:gap-6">
+            {nav.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class:list={[
+                    'hover:text-white',
+                    Astro.url.pathname.startsWith(item.href) ? 'text-white' : 'text-neutral-400',
+                  ]}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </header>
+
+      <main class="flex-1">
+        <slot />
+      </main>
+
+      <footer class="border-t border-neutral-800">
+        <div class="mx-auto flex max-w-4xl flex-wrap justify-between gap-4 px-4 py-8 text-sm text-neutral-400 sm:px-6">
+          <p>© {new Date().getFullYear()} {site.name}</p>
+          <div class="flex gap-4">
+            <a href={site.linkedin} class="hover:text-white">LinkedIn</a>
+            <a href={site.resumePdf} class="hover:text-white">Resume PDF</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

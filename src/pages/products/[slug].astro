@@ -1,0 +1,36 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const products = await getCollection('products', ({ data }) => !data.draft);
+  return products.map((product) => ({ params: { slug: product.id }, props: { product } }));
+}
+
+const { product } = Astro.props;
+const { Content } = await render(product);
+const { title, summary, tags, demoUrl, links, coverImage } = product.data;
+---
+
+<Layout title={title} description={summary}>
+  <article class="mx-auto max-w-4xl px-4 py-16 sm:px-6">
+    <a href="/products" class="mb-8 inline-block text-neutral-400 hover:text-white">← All products</a>
+    {coverImage && <img src={coverImage} alt="" class="mb-8 aspect-video w-full rounded-lg object-cover" />}
+    <h1 class="mb-4 text-4xl font-bold">{title}</h1>
+    <p class="mb-6 text-xl text-neutral-400">{summary}</p>
+    <div class="mb-6 flex flex-wrap gap-2">
+      {tags.map((t) => <span class="rounded bg-neutral-800 px-3 py-1 text-sm">{t}</span>)}
+    </div>
+    <div class="mb-10 flex flex-wrap gap-3">
+      {demoUrl && (
+        <a href={demoUrl} class="rounded-lg bg-white px-5 py-2.5 font-semibold text-neutral-900 hover:bg-neutral-200">Try the live demo ↗</a>
+      )}
+      {links.map((l) => (
+        <a href={l.url} class="rounded-lg border border-neutral-700 px-5 py-2.5 hover:border-neutral-500">{l.label} ↗</a>
+      ))}
+    </div>
+    <div class="prose prose-invert max-w-none">
+      <Content />
+    </div>
+  </article>
+</Layout>
